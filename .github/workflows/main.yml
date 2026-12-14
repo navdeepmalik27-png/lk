@@ -3,6 +3,7 @@ name: Build KISS-Tab APK
 on:
   workflow_dispatch:
   push:
+    branches: [ main ]
 
 jobs:
   build:
@@ -18,8 +19,8 @@ jobs:
           java-version: '17'
 
       - name: Run build script
-        working-directory: KISS-Tab-source/kit
         run: |
+          sed -i 's/\r$//' build.sh
           chmod +x build.sh
           bash build.sh
 
@@ -29,4 +30,4 @@ jobs:
           name: kiss-tab-apks
           path: |
             **/*.apk
-            !KISS-Tab-source/kit/fr.neamar.kiss_231.apk
+            !fr.neamar.kiss_231.apk
