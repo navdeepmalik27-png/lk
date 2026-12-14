@@ -1,0 +1,32 @@
+name: Build KISS-Tab APK
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run build script
+        working-directory: KISS-Tab-source/kit
+        run: |
+          chmod +x build.sh
+          bash build.sh
+
+      - name: Upload built APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: kiss-tab-apks
+          path: |
+            **/*.apk
+            !KISS-Tab-source/kit/fr.neamar.kiss_231.apk
