@@ -32,6 +32,8 @@ jobs:
           echo "$BUILD_TOOLS_DIR" >> "$GITHUB_PATH"
 
       - name: Run build script
+        env:
+          TAB_PASS: kisstab123
         run: |
           sed -i 's/\r$//' build.sh
           chmod +x build.sh
@@ -49,3 +51,5 @@ jobs:
             !framework/*.apk
             !man.apk
             !hooked.apk
+            !unsigned.apk
+            !aligned.apk
