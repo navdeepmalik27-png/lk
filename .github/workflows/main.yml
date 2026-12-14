@@ -18,10 +18,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Download apktool.jar and add Android build-tools to PATH
+      - name: Prepare APK, apktool, and Android build-tools
         run: |
+          cp -f fr.neamar.kiss_231.apk original.apk
           curl -fL "https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar" -o apktool.jar
           BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          mkdir -p bt
+          ln -sfn "$BUILD_TOOLS_DIR" bt/android-16
+          PLATFORM_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
+          [ -n "$PLATFORM_JAR" ] && [ ! -e bt/android-16/android.jar ] && ln -sf "$PLATFORM_JAR" bt/android-16/android.jar
           echo "$BUILD_TOOLS_DIR" >> "$GITHUB_PATH"
 
       - name: Run build script
@@ -37,3 +42,4 @@ jobs:
           path: |
             **/*.apk
             !fr.neamar.kiss_231.apk
+            !original.apk
