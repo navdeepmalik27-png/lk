@@ -18,11 +18,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Download apktool.jar and add Android build-tools to PATH
+        run: |
+          curl -fL "https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar" -o apktool.jar
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          echo "$BUILD_TOOLS_DIR" >> "$GITHUB_PATH"
+
       - name: Run build script
         run: |
           sed -i 's/\r$//' build.sh
           chmod +x build.sh
-          bash build.sh
+          bash -x build.sh
 
       - name: Upload built APKs
         uses: actions/upload-artifact@v4
