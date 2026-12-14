@@ -18,8 +18,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Prepare APK, apktool, and Android build-tools
+      - name: Prepare kit folder, APK, apktool, and Android build-tools
         run: |
+          mkdir -p kit
+          cp -f assemble.py hooks.py manifest.py Overview.java upstream-3.30.1.zip fr.neamar.kiss_231.apk build.sh LICENSE README.md kit/ 2>/dev/null || true
           cp -f fr.neamar.kiss_231.apk original.apk
           curl -fL "https://github.com/iBotPeaches/Apktool/releases/download/v2.12.1/apktool_2.12.1.jar" -o apktool.jar
           BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
@@ -43,3 +45,5 @@ jobs:
             **/*.apk
             !fr.neamar.kiss_231.apk
             !original.apk
+            !kit/fr.neamar.kiss_231.apk
+            !framework/*.apk
