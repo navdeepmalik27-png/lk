@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Prepare kit folder, APK, apktool, and Android build-tools
+      - name: Prepare kit folder, APK, apktool, and Android SDK tools
         run: |
           mkdir -p kit
           cp -f assemble.py hooks.py manifest.py Overview.java upstream-3.30.1.zip fr.neamar.kiss_231.apk build.sh LICENSE README.md kit/ 2>/dev/null || true
@@ -28,7 +28,7 @@ jobs:
           mkdir -p bt
           ln -sfn "$BUILD_TOOLS_DIR" bt/android-16
           PLATFORM_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
-          [ -n "$PLATFORM_JAR" ] && [ ! -e bt/android-16/android.jar ] && ln -sf "$PLATFORM_JAR" bt/android-16/android.jar
+          ln -sf "$PLATFORM_JAR" android.jar
           echo "$BUILD_TOOLS_DIR" >> "$GITHUB_PATH"
 
       - name: Run build script
@@ -47,3 +47,5 @@ jobs:
             !original.apk
             !kit/fr.neamar.kiss_231.apk
             !framework/*.apk
+            !man.apk
+            !hooked.apk
